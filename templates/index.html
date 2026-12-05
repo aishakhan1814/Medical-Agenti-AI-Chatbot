@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f9fc">
+    <title>MediCare AI | Medical Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="app-shell">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-icon">✚</div>
+                <div>
+                    <h2>MediCare<span> AI</span></h2>
+                    <p>Intelligent Health Assistant</p>
+                </div>
+            </div>
+
+            <button class="new-chat-btn" id="newChatBtn">
+                <span>＋</span> New conversation
+            </button>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">YOUR ASSISTANT</p>
+                <div class="sidebar-item active">
+                    <span>✧</span> Medical Chat
+                </div>
+                <div class="sidebar-item">
+                    <span>⌕</span> Knowledge Assistant
+                </div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="privacy-card">
+                    <div class="privacy-icon">♧</div>
+                    <div>
+                        <strong>Privacy first</strong>
+                        <p>Your conversations are handled by your local AI setup.</p>
+                    </div>
+                </div>
+
+                <div class="sidebar-footer">
+                    <div class="avatar">M</div>
+                    <div>
+                        <strong>Medical Assistant</strong>
+                        <p>Local AI-powered</p>
+                    </div>
+                    <span class="online-dot"></span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main area -->
+        <main class="main-area">
+
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+                    <div>
+                        <h3>Medical Chat</h3>
+                        <p>Ask questions. Understand health better.</p>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="connection-status" id="connectionStatus">
+                        <span class="status-dot"></span>
+                        <span id="statusText">Checking connection...</span>
+                    </div>
+                    <div class="model-badge">
+                        <span>✧</span> Llama 3.2
+                    </div>
+                </div>
+            </header>
+
+            <!-- Chat area -->
+            <section class="chat-area" id="chatArea">
+
+                <div class="welcome-screen" id="welcomeScreen">
+
+                    <div class="welcome-icon">
+                        <span>✚</span>
+                    </div>
+
+                    <div class="welcome-tag">YOUR PERSONAL HEALTH KNOWLEDGE ASSISTANT</div>
+
+                    <h1>How can I help you<br><span>understand your health?</span></h1>
+
+                    <p class="welcome-description">
+                        Ask me about medical conditions, symptoms, treatments,
+                        and general health information. I'll use medical knowledge
+                        to help explain things clearly.
+                    </p>
+
+                    <div class="suggestion-heading">TRY ASKING</div>
+
+                    <div class="suggestion-grid">
+                        <button class="suggestion-card" data-question="What are the common symptoms of diabetes?">
+                            <span class="suggestion-icon purple">♡</span>
+                            <span>
+                                <strong>Diabetes symptoms</strong>
+                                <small>Learn about common warning signs</small>
+                            </span>
+                            <span class="suggestion-arrow">↗</span>
+                        </button>
+
+                        <button class="suggestion-card" data-question="What causes high blood pressure?">
+                            <span class="suggestion-icon blue">⌁</span>
+                            <span>
+                                <strong>High blood pressure</strong>
+                                <small>Understand causes and risk factors</small>
+                            </span>
+                            <span class="suggestion-arrow">↗</span>
+                        </button>
+
+                        <button class="suggestion-card" data-question="What are the symptoms of anemia?">
+                            <span class="suggestion-icon orange">＋</span>
+                            <span>
+                                <strong>Understanding anemia</strong>
+                                <small>Explore symptoms and causes</small>
+                            </span>
+                            <span class="suggestion-arrow">↗</span>
+                        </button>
+
+                        <button class="suggestion-card" data-question="How can I maintain a healthy immune system?">
+                            <span class="suggestion-icon green">✧</span>
+                            <span>
+                                <strong>Immune system</strong>
+                                <small>Explore general wellness practices</small>
+                            </span>
+                            <span class="suggestion-arrow">↗</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="messages-container" id="messagesContainer"></div>
+
+            </section>
+
+            <!-- Input area -->
+            <footer class="chat-footer">
+                <div class="input-wrapper">
+
+                    <div class="image-preview-strip" id="imagePreviewStrip" hidden>
+                        <img id="imagePreviewThumb" alt="Selected medical image preview">
+                        <div class="image-preview-info">
+                            <span id="imagePreviewName">Selected image</span>
+                            <small>Visual observation only — not a diagnosis</small>
+                        </div>
+                        <button type="button" class="remove-image-btn" id="removeImageBtn" aria-label="Remove image">✕</button>
+                    </div>
+
+                    <div class="input-feedback" id="inputFeedback" hidden role="status" aria-live="polite"></div>
+
+                    <textarea
+                        id="messageInput"
+                        placeholder="Ask a medical question..."
+                        rows="1"
+                        maxlength="3000"
+                    ></textarea>
+
+                    <div class="input-bottom">
+                        <div class="input-left-controls">
+                            <div class="input-tools">
+                                <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" hidden>
+                                <button type="button" class="tool-btn" id="uploadBtn" title="Upload image (JPEG, PNG, WebP)" aria-label="Upload image">📎</button>
+                                <button type="button" class="tool-btn" id="cameraBtn" title="Take photo with camera" aria-label="Open camera">📷</button>
+                                <button type="button" class="tool-btn" id="micBtn" title="Voice to text" aria-label="Voice input">🎤</button>
+                            </div>
+                            <div class="input-hint">
+                                <span>✧</span>
+                                AI-generated information. Not a substitute for medical advice.
+                            </div>
+                        </div>
+
+                        <button class="send-btn" id="sendBtn" aria-label="Send message">
+                            <span>↑</span>
+                        </button>
+                    </div>
+                </div>
+
+                <p class="footer-note">
+                    MediCare AI can make mistakes. Always consult a qualified healthcare professional for medical decisions.
+                </p>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- Camera capture modal -->
+    <div class="camera-modal" id="cameraModal" hidden role="dialog" aria-modal="true" aria-labelledby="cameraModalTitle">
+        <div class="camera-card">
+            <div class="camera-header">
+                <h4 id="cameraModalTitle">Camera Capture</h4>
+                <button type="button" class="camera-close-btn" id="closeCameraBtn" aria-label="Close camera">✕</button>
+            </div>
+            <div class="camera-stage">
+                <video id="cameraVideo" autoplay playsinline muted></video>
+                <img id="cameraCapturedPreview" alt="Captured photo preview" hidden>
+                <canvas id="cameraCanvas" hidden></canvas>
+            </div>
+            <p class="camera-error" id="cameraError" hidden></p>
+            <div class="camera-actions">
+                <button type="button" class="camera-btn primary" id="capturePhotoBtn">Capture</button>
+                <button type="button" class="camera-btn secondary" id="retakePhotoBtn" hidden>Retake</button>
+                <button type="button" class="camera-btn primary" id="usePhotoBtn" hidden>Use Photo</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
