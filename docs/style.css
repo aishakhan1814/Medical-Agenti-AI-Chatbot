@@ -271,6 +271,11 @@ a {
     padding: 4px 0;
 }
 
+.mobile-nav-drawer a.btn-primary {
+    color: #ffffff;
+    padding: 12px 18px;
+}
+
 /* SECTION A: HERO */
 
 .hero-section {
@@ -2122,6 +2127,10 @@ a {
     gap: 20px;
 }
 
+.local-step {
+    min-width: 0;
+}
+
 .local-step strong {
     display: block;
     font-size: 14px;
@@ -2130,6 +2139,7 @@ a {
 }
 
 .local-step pre {
+    max-width: 100%;
     background: var(--navy-950);
     color: #e2e8f0;
     padding: 16px;
