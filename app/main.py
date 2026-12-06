@@ -16,6 +16,16 @@ from pydantic import BaseModel, Field
 from app.config import settings
 from app.agent import graph
 from app.knowledge import get_collection
+from app.conversations import (
+    append_exchange,
+    create_conversation,
+    delete_conversation,
+    get_conversation,
+    get_recent_history,
+    list_conversations,
+    update_conversation_title,
+    validate_conversation_id,
+)
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,7 +40,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.allowed_origins.split(","),
     allow_credentials=False,
-    allow_methods=["GET", "POST"],
+    allow_methods=["GET", "POST", "PATCH", "DELETE"],
     allow_headers=["Authorization", "Content-Type", "X-Conversation-ID"],
 )
 
@@ -96,6 +106,15 @@ class ChatRequest(BaseModel):
         max_length=10
     )
     image_data: str | None = None
+    conversation_id: str | None = None
+
+
+class ConversationCreateRequest(BaseModel):
+    title: str = Field(default="New Chat", max_length=80)
+
+
+class ConversationUpdateRequest(BaseModel):
+    title: str = Field(min_length=1, max_length=80)
 
 
 def check_ollama_vision_available() -> bool:
@@ -249,6 +268,72 @@ def health():
         )
 
 
+@app.post("/api/conversations")
+def api_create_conversation(
+    payload: ConversationCreateRequest | None = None,
+    authorization: str | None = Header(default=None),
+):
+    auth(authorization)
+    title = payload.title if payload else "New Chat"
+    conv = create_conversation(title=title)
+    return {"conversation": conv}
+
+
+@app.get("/api/conversations")
+def api_list_conversations(authorization: str | None = Header(default=None)):
+    auth(authorization)
+    return {"conversations": list_conversations()}
+
+
+@app.get("/api/conversations/{conversation_id}")
+def api_get_conversation(
+    conversation_id: str,
+    authorization: str | None = Header(default=None),
+):
+    auth(authorization)
+    try:
+        cid = validate_conversation_id(conversation_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    data = get_conversation(cid)
+    if not data:
+        raise HTTPException(status_code=404, detail="Conversation not found.")
+    return data
+
+
+@app.patch("/api/conversations/{conversation_id}")
+def api_update_conversation(
+    conversation_id: str,
+    payload: ConversationUpdateRequest,
+    authorization: str | None = Header(default=None),
+):
+    auth(authorization)
+    try:
+        cid = validate_conversation_id(conversation_id)
+        updated = update_conversation_title(cid, payload.title)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    if not updated:
+        raise HTTPException(status_code=404, detail="Conversation not found.")
+    return {"conversation": updated}
+
+
+@app.delete("/api/conversations/{conversation_id}")
+def api_delete_conversation(
+    conversation_id: str,
+    authorization: str | None = Header(default=None),
+):
+    auth(authorization)
+    try:
+        cid = validate_conversation_id(conversation_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    deleted = delete_conversation(cid)
+    if not deleted:
+        raise HTTPException(status_code=404, detail="Conversation not found.")
+    return {"deleted": True, "conversation_id": cid}
+
+
 @app.post("/api/chat")
 def chat(
     payload: ChatRequest,
@@ -261,21 +346,33 @@ def chat(
 
     auth(authorization)
 
-    question = payload.message.strip()
-    if not question and not payload.image_data:
+    raw_question = payload.message.strip()
+    if not raw_question and not payload.image_data:
         raise HTTPException(status_code=400, detail="Please enter a question or attach an image.")
 
-    if not question:
-        question = "Please describe what is visible in this image and share relevant general health information."
+    question = raw_question or "Please describe what is visible in this image and share relevant general health information."
+    user_display_msg = raw_question or "Attached image for observation"
 
-    history = [
-        item
-        for item in payload.history
-        if item.get("role") in ("user", "assistant")
-        and isinstance(item.get("content"), str)
-    ][:10]
+    raw_cid = (conversation_id or payload.conversation_id or "").strip()
+    if raw_cid:
+        try:
+            thread_id = validate_conversation_id(raw_cid)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+    else:
+        thread_id = str(uuid4())
 
-    thread_id = conversation_id or str(uuid4())
+    # Authoritative per-thread history from SQLite so reopened/refreshed threads retain exact context
+    db_history = get_recent_history(thread_id, limit=6)
+    if db_history:
+        history = db_history
+    else:
+        history = [
+            item
+            for item in payload.history
+            if item.get("role") in ("user", "assistant")
+            and isinstance(item.get("content"), str)
+        ][:10]
 
     config = {
         "configurable": {
@@ -287,16 +384,25 @@ def chat(
         observation, vision_warning = inspect_image(payload.image_data)
 
         if payload.image_data and not observation and vision_warning:
+            early_answer = (
+                f"I cannot inspect the attached image right now because {vision_warning}\n\n"
+                "You can still ask text-based medical education questions without an image."
+            )
+            conv_meta = append_exchange(
+                thread_id,
+                user_display_msg,
+                early_answer,
+                sources=[],
+                has_image=True,
+            )
             return {
-                "answer": (
-                    f"I cannot inspect the attached image right now because {vision_warning}\n\n"
-                    "You can still ask text-based medical education questions without an image."
-                ),
+                "answer": early_answer,
                 "sources": [],
                 "tools": [],
                 "vision_used": False,
                 "vision_warning": vision_warning,
-                "conversation_id": thread_id
+                "conversation_id": thread_id,
+                "conversation": conv_meta,
             }
 
         state = graph.invoke(
@@ -343,13 +449,22 @@ def chat(
         if vision_warning:
             answer_text = f"Note: {vision_warning}\n\n{answer_text}"
 
+        conv_meta = append_exchange(
+            thread_id,
+            user_display_msg,
+            answer_text,
+            sources=sources,
+            has_image=bool(payload.image_data),
+        )
+
         return {
             "answer": answer_text,
             "sources": sources,
             "tools": tools_used,
             "vision_used": bool(observation),
             "vision_warning": vision_warning,
-            "conversation_id": thread_id
+            "conversation_id": thread_id,
+            "conversation": conv_meta,
         }
 
     except HTTPException:

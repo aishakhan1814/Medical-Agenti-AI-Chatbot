@@ -60,14 +60,35 @@ llm = ChatOllama(
 )
 
 
+FOLLOWUP_MARKERS = (
+    "previous",
+    "earlier",
+    "above",
+    "first point",
+    "second point",
+    "third point",
+    "first condition",
+    "second condition",
+    "third condition",
+    "simpler",
+    "that mean",
+    "explain that",
+    "explain more",
+    "elaborate",
+)
+
+
+def _is_followup_question(text: str) -> bool:
+    lower = (text or "").lower()
+    return any(marker in lower for marker in FOLLOWUP_MARKERS)
+
+
 # STEP 1: Retrieve relevant information from ChromaDB
 def retrieve(state):
     question = state["question"].strip()
-    lower_q = question.lower()
 
     # If the user asks a short follow-up referencing the previous answer, include the prior user topic for retrieval
-    followup_markers = ("previous", "second point", "first point", "third point", "above", "that mean", "explain more", "elaborate")
-    if any(m in lower_q for m in followup_markers) and state.get("history"):
+    if _is_followup_question(question) and state.get("history"):
         prior_users = [m["content"] for m in state["history"] if m.get("role") == "user" and m.get("content")]
         if prior_users:
             question = f"{prior_users[-1]} {question}"
@@ -98,8 +119,7 @@ def route(state):
         word in question for word in current_keywords
     )
 
-    followup_markers = ("previous", "second point", "first point", "third point", "above", "that mean", "explain more", "elaborate")
-    if any(m in question for m in followup_markers) and state["kb"]:
+    if _is_followup_question(question) and state["kb"]:
         return {"route": "answer"}
 
     weak_results = (
@@ -159,12 +179,9 @@ def answer(state):
         for item in state.get("web", [])
     )
 
-    # Condense prior history into a compact reference block so the 1B model does not copy-paste prior AIMessages
-    recent_history = state.get("history", [])[-4:]
-    is_followup = any(
-        m in state["question"].lower()
-        for m in ("previous", "second point", "first point", "third point", "above", "that mean", "explain more", "elaborate")
-    )
+    # Keep only the immediately preceding turn for follow-up context so the 1B model never copies older turns
+    recent_history = state.get("history", [])[-2:]
+    is_followup = _is_followup_question(state["question"])
     history_lines = []
     for msg in recent_history:
         role = msg.get("role", "")
@@ -174,7 +191,7 @@ def answer(state):
         if role == "user":
             history_lines.append(f"Prior user question: {text_val[:220]}")
         elif role == "assistant":
-            limit = 1200 if is_followup else 400
+            limit = 1000 if is_followup else 280
             history_lines.append(f"Prior assistant reply (for follow-up reference only): {text_val[:limit]}")
 
     history_block = "\n".join(history_lines) if history_lines else "None"

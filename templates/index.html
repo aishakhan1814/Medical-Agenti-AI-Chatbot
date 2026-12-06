@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/static/style.css?v=3">
+    <link rel="stylesheet" href="/static/style.css?v=4">
 </head>
 <body>
 
@@ -26,17 +26,21 @@
             </div>
 
             <button class="new-chat-btn" id="newChatBtn">
-                <span>＋</span> New conversation
+                <span>＋</span> New Chat
             </button>
 
             <div class="sidebar-section">
                 <p class="sidebar-label">WORKSPACE</p>
-                <div class="sidebar-item active">
-                    <span>●</span> Medical Chat
-                </div>
                 <a href="/" class="sidebar-item sidebar-link-btn" id="backToHomeBtn">
                     <span>←</span> Product Overview
                 </a>
+            </div>
+
+            <div class="sidebar-section history-section">
+                <p class="sidebar-label">CHAT HISTORY</p>
+                <div class="history-list" id="historyList" role="list">
+                    <p class="history-empty">No saved conversations yet.</p>
+                </div>
             </div>
 
             <div class="sidebar-bottom">
@@ -215,6 +219,6 @@
         </div>
     </div>
 
-    <script src="/static/app.js?v=3"></script>
+    <script src="/static/app.js?v=4"></script>
 </body>
 </html>

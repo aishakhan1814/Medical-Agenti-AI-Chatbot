@@ -17,6 +17,7 @@ const chatArea = document.getElementById("chatArea");
 const connectionStatus = document.getElementById("connectionStatus");
 const statusText = document.getElementById("statusText");
 const newChatBtn = document.getElementById("newChatBtn");
+const historyList = document.getElementById("historyList");
 const menuBtn = document.getElementById("menuBtn");
 const sidebar = document.getElementById("sidebar");
 
@@ -59,13 +60,207 @@ let activeStopBtn = null;
 let isSpeechPaused = false;
 let activeUtteranceId = 0;
 
+const ACTIVE_CONV_KEY = "medicare_active_conversation_id";
+
 function createConversationId() {
     return window.crypto && window.crypto.randomUUID
         ? window.crypto.randomUUID()
         : "conversation-" + Date.now();
 }
 
-let conversationId = createConversationId();
+let conversationId = null;
+let loadToken = 0;
+
+function setActiveConversationId(id) {
+    conversationId = id || null;
+    if (conversationId) {
+        localStorage.setItem(ACTIVE_CONV_KEY, conversationId);
+        const url = new URL(window.location.href);
+        url.searchParams.set("c", conversationId);
+        url.searchParams.delete("q");
+        window.history.replaceState({}, "", url.toString());
+    } else {
+        localStorage.removeItem(ACTIVE_CONV_KEY);
+        const url = new URL(window.location.href);
+        url.searchParams.delete("c");
+        url.searchParams.delete("q");
+        window.history.replaceState({}, "", url.toString());
+    }
+    highlightActiveConversation();
+}
+
+function highlightActiveConversation() {
+    if (!historyList) return;
+    historyList.querySelectorAll(".history-item").forEach(el => {
+        el.classList.toggle("active", el.dataset.id === conversationId);
+    });
+}
+
+function renderConversationList(conversations) {
+    if (!historyList) return;
+    historyList.innerHTML = "";
+
+    if (!Array.isArray(conversations) || conversations.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "history-empty";
+        empty.textContent = "No saved conversations yet.";
+        historyList.appendChild(empty);
+        return;
+    }
+
+    conversations.forEach(conv => {
+        const item = document.createElement("div");
+        item.className = "history-item";
+        item.dataset.id = conv.id;
+        if (conv.id === conversationId) {
+            item.classList.add("active");
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "history-item-btn";
+        btn.textContent = conv.title || "New Chat";
+        btn.title = conv.title || "New Chat";
+        btn.addEventListener("click", () => {
+            if (!isSending) {
+                loadConversation(conv.id);
+            }
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "history-delete-btn";
+        delBtn.textContent = "✕";
+        delBtn.title = "Delete conversation";
+        delBtn.setAttribute("aria-label", `Delete ${conv.title || "conversation"}`);
+        delBtn.addEventListener("click", async event => {
+            event.stopPropagation();
+            if (isSending) return;
+            await deleteConversationById(conv.id);
+        });
+
+        item.appendChild(btn);
+        item.appendChild(delBtn);
+        historyList.appendChild(item);
+    });
+}
+
+async function refreshConversationList() {
+    try {
+        const resp = await fetch("/api/conversations");
+        if (!resp.ok) return [];
+        const data = await resp.json();
+        const convs = data.conversations || [];
+        renderConversationList(convs);
+        return convs;
+    } catch (_) {
+        return [];
+    }
+}
+
+async function loadConversation(id) {
+    const myToken = ++loadToken;
+    stopAllSpeech();
+    clearSelectedImage();
+    clearFeedback();
+
+    try {
+        const resp = await fetch(`/api/conversations/${encodeURIComponent(id)}`);
+        if (!resp.ok) {
+            return false;
+        }
+        const data = await resp.json();
+        if (myToken !== loadToken) {
+            return false;
+        }
+
+        setActiveConversationId(data.conversation.id);
+        messagesContainer.innerHTML = "";
+        conversationHistory = [];
+
+        const msgs = data.messages || [];
+        if (msgs.length === 0) {
+            welcomeScreen.style.display = "block";
+            chatArea.scrollTop = 0;
+        } else {
+            welcomeScreen.style.display = "none";
+            msgs.forEach(msg => {
+                const displayContent = msg.has_image && msg.role === "user"
+                    ? `[Image attached] ${msg.content}`
+                    : msg.content;
+                addMessage(msg.role, displayContent, msg.sources || []);
+                conversationHistory.push({
+                    role: msg.role,
+                    content: msg.content
+                });
+            });
+        }
+
+        sidebar.classList.remove("open");
+        messageInput.focus();
+        return true;
+    } catch (err) {
+        console.error("Failed to load conversation:", err);
+        return false;
+    }
+}
+
+async function createNewConversationSession() {
+    stopAllSpeech();
+    clearSelectedImage();
+    clearFeedback();
+    loadToken += 1;
+
+    conversationHistory = [];
+    messagesContainer.innerHTML = "";
+    welcomeScreen.style.display = "block";
+    chatArea.scrollTop = 0;
+    messageInput.value = "";
+    messageInput.style.height = "34px";
+
+    try {
+        const resp = await fetch("/api/conversations", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ title: "New Chat" })
+        });
+        if (resp.ok) {
+            const data = await resp.json();
+            setActiveConversationId(data.conversation.id);
+            await refreshConversationList();
+        } else {
+            setActiveConversationId(createConversationId());
+        }
+    } catch (_) {
+        setActiveConversationId(createConversationId());
+    }
+
+    messageInput.focus();
+    sidebar.classList.remove("open");
+}
+
+async function deleteConversationById(id) {
+    try {
+        const resp = await fetch(`/api/conversations/${encodeURIComponent(id)}`, {
+            method: "DELETE"
+        });
+        if (!resp.ok) return;
+
+        const remaining = await refreshConversationList();
+        if (id === conversationId) {
+            if (remaining.length > 0) {
+                await loadConversation(remaining[0].id);
+            } else {
+                setActiveConversationId(null);
+                conversationHistory = [];
+                messagesContainer.innerHTML = "";
+                welcomeScreen.style.display = "block";
+            }
+        }
+    } catch (err) {
+        console.error("Delete conversation error:", err);
+    }
+}
 
 function showFeedback(message, isError = false) {
     inputFeedback.textContent = message;
@@ -328,6 +523,25 @@ async function sendMessage(text) {
     isSending = true;
     sendBtn.disabled = true;
 
+    if (!conversationId) {
+        try {
+            const createResp = await fetch("/api/conversations", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ title: "New Chat" })
+            });
+            if (createResp.ok) {
+                const created = await createResp.json();
+                setActiveConversationId(created.conversation.id);
+            } else {
+                setActiveConversationId(createConversationId());
+            }
+        } catch (_) {
+            setActiveConversationId(createConversationId());
+        }
+    }
+
+    const requestConversationId = conversationId;
     welcomeScreen.style.display = "none";
 
     const displayQuestion = question || "Attached image for observation";
@@ -349,12 +563,13 @@ async function sendMessage(text) {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                "X-Conversation-ID": conversationId
+                "X-Conversation-ID": requestConversationId
             },
             body: JSON.stringify({
                 message: question,
                 history: conversationHistory.slice(0, -1),
-                image_data: attachedImage
+                image_data: attachedImage,
+                conversation_id: requestConversationId
             })
         });
 
@@ -384,12 +599,18 @@ async function sendMessage(text) {
 
         removeTypingIndicator();
 
+        if (data.conversation_id && data.conversation_id !== conversationId) {
+            setActiveConversationId(data.conversation_id);
+        }
+
         addMessage("assistant", answer, sources);
 
         conversationHistory.push({
             role: "assistant",
             content: answer
         });
+
+        await refreshConversationList();
 
     } catch (error) {
         removeTypingIndicator();
@@ -807,20 +1028,9 @@ document.querySelectorAll(".suggestion-card").forEach(button => {
 
 // Start a new conversation
 newChatBtn.addEventListener("click", () => {
-    stopAllSpeech();
-    clearSelectedImage();
-    clearFeedback();
-    conversationHistory = [];
-    conversationId = createConversationId();
-    messagesContainer.innerHTML = "";
-
-    welcomeScreen.style.display = "block";
-    chatArea.scrollTop = 0;
-    messageInput.value = "";
-    messageInput.style.height = "34px";
-    messageInput.focus();
-
-    sidebar.classList.remove("open");
+    if (!isSending) {
+        createNewConversationSession();
+    }
 });
 
 // Mobile sidebar
@@ -844,9 +1054,27 @@ document.addEventListener("click", event => {
 checkConnection();
 setInterval(checkConnection, 15000);
 
-const initialQuery = new URLSearchParams(window.location.search).get("q");
-if (initialQuery && initialQuery.trim()) {
-    sendMessage(initialQuery.trim());
-} else {
+async function initWorkspace() {
+    const convs = await refreshConversationList();
+    const params = new URLSearchParams(window.location.search);
+    const initialQuery = params.get("q");
+    const urlConvId = params.get("c");
+    const storedConvId = localStorage.getItem(ACTIVE_CONV_KEY);
+
+    if (initialQuery && initialQuery.trim()) {
+        await createNewConversationSession();
+        sendMessage(initialQuery.trim());
+        return;
+    }
+
+    const candidateId = urlConvId || storedConvId;
+    if (candidateId && convs.some(c => c.id === candidateId)) {
+        await loadConversation(candidateId);
+        return;
+    }
+
+    setActiveConversationId(null);
     messageInput.focus();
 }
+
+initWorkspace();
