@@ -188,9 +188,3 @@ Open in your browser:
 
 ---
 
-## Future Enhancements
-
-- Add relational `conversations` and `messages` tables in SQLite with `GET /api/conversations` and `GET /api/conversations/{id}` endpoints for persistent chat history in the sidebar.
-- Enforce Bearer token authentication (`API_TOKEN`) and strict CORS origins before any networked deployment.
-- Add safe Markdown rendering (e.g., sanitized HTML lists/headings) in the chat message bubbles.
-- Support streaming responses (`/api/chat/stream`) to reduce perceived latency on CPU-only hardware.
