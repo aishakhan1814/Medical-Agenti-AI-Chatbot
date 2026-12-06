@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07142B">
+    <title>MediCare AI | Healthcare Knowledge Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css?v=1">
+</head>
+<body>
+
+    <div class="landing-view" id="landingView">
+
+        <!-- Public Showcase Notice -->
+        <div class="showcase-notice-bar" role="region" aria-label="Deployment notice">
+            <div class="container notice-inner">
+                <span class="notice-badge">Project Showcase</span>
+                <p>Live AI inference is currently available through the locally hosted application. This public website is a project showcase and does not provide remote AI inference.</p>
+            </div>
+        </div>
+
+        <!-- Sticky Navigation -->
+        <header class="site-header">
+            <div class="container nav-inner">
+                <a href="#hero" class="site-brand">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+                    </span>
+                    <span class="brand-name">MediCare <span>AI</span></span>
+                </a>
+
+                <nav class="site-nav" aria-label="Primary navigation">
+                    <a href="#showcase">Showcase</a>
+                    <a href="#features">Features</a>
+                    <a href="#architecture">Architecture</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#safety">Responsible AI</a>
+                </nav>
+
+                <div class="nav-actions">
+                    <a href="https://github.com/aishakhan1814/Medical-Agenti-AI-Chatbot" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                        GitHub Repo
+                    </a>
+                    <a href="#run-locally" class="btn btn-primary btn-sm">
+                        Run Locally
+                    </a>
+                    <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation" aria-expanded="false">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mobile-nav-drawer" id="mobileNavDrawer" hidden>
+                <a href="#showcase">Showcase</a>
+                <a href="#features">Features</a>
+                <a href="#architecture">Architecture</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#safety">Responsible AI</a>
+                <a href="#run-locally" class="btn btn-primary">Run Locally</a>
+            </div>
+        </header>
+
+        <main>
+            <!-- SECTION A: HERO -->
+            <section class="hero-section" id="hero">
+                <div class="hero-glow" aria-hidden="true"></div>
+                <div class="container hero-grid">
+                    <div class="hero-copy">
+                        <div class="eyebrow-pill">
+                            <span class="pulse-dot"></span>
+                            Local-First Medical Knowledge Assistant
+                        </div>
+                        <h1>Understand Your Health.<br><span>Ask Better Questions.</span></h1>
+                        <p class="hero-subtitle">
+                            An AI-powered medical information assistant that helps you explore health topics, understand medical information and get contextual answers grounded in a medical knowledge base.
+                        </p>
+                        <div class="hero-ctas">
+                            <a href="#run-locally" class="btn btn-primary btn-lg">
+                                Run Locally
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                            </a>
+                            <a href="https://github.com/aishakhan1814/Medical-Agenti-AI-Chatbot" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+                                View on GitHub
+                            </a>
+                        </div>
+                        <div class="hero-trust-row">
+                            <span>Grounded in 3,715 indexed medical chunks</span>
+                            <span class="sep" aria-hidden="true">•</span>
+                            <span>Private local Ollama &amp; ChromaDB inference</span>
+                        </div>
+                    </div>
+
+                    <!-- Product Visual Representation with Floating Chat Cards -->
+                    <div class="hero-visual" aria-label="MediCare AI product interface preview">
+                        <div class="hero-stage-card">
+                            <div class="stage-topbar">
+                                <div class="stage-dots">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <span class="stage-title">MediCare AI Workspace (Local App)</span>
+                                <span class="stage-badge">Local RAG</span>
+                            </div>
+
+                            <div class="floating-user-card">
+                                <span class="card-role">Sample Question</span>
+                                <p>What are the common symptoms of diabetes?</p>
+                            </div>
+
+                            <div class="floating-ai-card">
+                                <div class="ai-card-header">
+                                    <span class="ai-mini-avatar">+</span>
+                                    <span>MediCare AI</span>
+                                    <span class="ai-mode-tag">Knowledge Base</span>
+                                </div>
+                                <ul>
+                                    <li>Frequent urination and excessive thirst</li>
+                                    <li>Unexplained fatigue or increased hunger</li>
+                                    <li>Blurred vision or slow-healing wounds</li>
+                                </ul>
+                                <div class="ai-card-footer">
+                                    <span class="citation-pill">Medical_book.pdf · p.437</span>
+                                    <span class="citation-pill">p.436</span>
+                                    <span class="citation-pill">p.444</span>
+                                </div>
+                            </div>
+
+                            <div class="floating-input-bar">
+                                <span class="input-placeholder">Available in the locally hosted FastAPI + Ollama app</span>
+                                <span class="mini-send">↑</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION B: PRODUCT SHOWCASE -->
+            <section class="showcase-section" id="showcase">
+                <div class="container">
+                    <div class="section-header centered">
+                        <span class="section-kicker">PRODUCT SHOWCASE</span>
+                        <h2>Clarity, context, and transparent citations in one view</h2>
+                        <p>
+                            Every response in the local application pairs plain-language medical explanations with the exact encyclopedia pages retrieved from ChromaDB.
+                        </p>
+                    </div>
+
+                    <div class="showcase-frame">
+                        <div class="showcase-chrome">
+                            <div class="showcase-sidebar-preview">
+                                <div class="preview-brand">
+                                    <span class="preview-logo">+</span>
+                                    <strong>MediCare AI</strong>
+                                </div>
+                                <div class="preview-nav-item active">Medical Chat</div>
+                                <div class="preview-nav-item">Image Inspection</div>
+                                <div class="preview-nav-item">Voice &amp; Audio</div>
+                                <div class="preview-privacy">
+                                    <strong>Local Inference</strong>
+                                    <p>Ollama Llama 3.2 1B, Moondream vision, ChromaDB &amp; SQLite checkpointing.</p>
+                                </div>
+                            </div>
+
+                            <div class="showcase-chat-preview">
+                                <div class="showcase-chat-header">
+                                    <div>
+                                        <strong>Medical Education Session (Illustrative Preview)</strong>
+                                        <span>Contextual retrieval + source grounding</span>
+                                    </div>
+                                    <a href="#run-locally" class="btn btn-primary btn-sm">
+                                        Setup Instructions
+                                    </a>
+                                </div>
+
+                                <div class="showcase-messages">
+                                    <div class="mock-msg user">
+                                        <div class="mock-bubble">
+                                            What causes high blood pressure and why is it important to monitor?
+                                        </div>
+                                    </div>
+
+                                    <div class="mock-msg assistant">
+                                        <div class="mock-avatar">+</div>
+                                        <div class="mock-bubble">
+                                            <p>High blood pressure (hypertension) often develops over time and may have no noticeable symptoms, which is why regular monitoring is helpful:</p>
+                                            <ul>
+                                                <li><strong>Primary factors:</strong> Genetics, age, high sodium intake, low physical activity, and chronic stress.</li>
+                                                <li><strong>Secondary factors:</strong> Kidney conditions, hormonal changes, or certain medications.</li>
+                                                <li><strong>Educational note:</strong> Only a healthcare professional can evaluate blood pressure readings for a diagnosis.</li>
+                                            </ul>
+                                            <div class="mock-sources">
+                                                <span class="mock-source-label">SOURCES USED</span>
+                                                <span class="citation-pill">Medical_book.pdf · p.542</span>
+                                                <span class="citation-pill">Medical_book.pdf · p.543</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION C: FEATURES -->
+            <section class="features-section" id="features">
+                <div class="container">
+                    <div class="section-header centered">
+                        <span class="section-kicker">CAPABILITIES</span>
+                        <h2>Built for thoughtful, multimodal health exploration</h2>
+                        <p>
+                            Designed around local-first retrieval, sequential visual understanding, and browser-native voice controls without paid APIs.
+                        </p>
+                    </div>
+
+                    <div class="features-bento">
+                        <article class="feature-card feature-wide">
+                            <div class="feature-icon-box">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            </div>
+                            <div class="feature-body">
+                                <h3>Medical Knowledge Retrieval</h3>
+                                <p>
+                                    Searches 3,715 indexed medical encyclopedia passages stored locally in ChromaDB using Sentence Transformers embeddings (`all-MiniLM-L6-v2`), grounding answers in retrieved context and displaying page citations.
+                                </p>
+                                <div class="feature-tags">
+                                    <span>ChromaDB Vector Search</span>
+                                    <span>Page-Level Citations</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="feature-card">
+                            <div class="feature-icon-box">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                            </div>
+                            <h3>AI Medical Image Understanding</h3>
+                            <p>
+                                Upload an image or capture one via webcam. Pillow resizes images to at most 768×768 px, and local Ollama Moondream runs sequentially (unloading Llama 3.2 1B first) to fit within 8 GB RAM.
+                            </p>
+                            <div class="feature-tags">
+                                <span>Upload &amp; Camera</span>
+                                <span>Sequential Moondream Vision</span>
+                            </div>
+                        </article>
+
+                        <article class="feature-card">
+                            <div class="feature-icon-box">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                            </div>
+                            <h3>Voice Interaction</h3>
+                            <p>
+                                Dictate questions via the browser Web Speech API, review and edit transcribed text before submitting, and listen to answers with Play, Pause, and Stop controls.
+                            </p>
+                            <div class="feature-tags">
+                                <span>Editable Speech Input</span>
+                                <span>Read-Aloud Controls</span>
+                            </div>
+                        </article>
+
+                        <article class="feature-card">
+                            <div class="feature-icon-box">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            </div>
+                            <h3>Contextual Conversations</h3>
+                            <p>
+                                Maintains multi-turn follow-up context within an active session using LangGraph and SQLite checkpointing (`SqliteSaver`), isolating sessions by `X-Conversation-ID`.
+                            </p>
+                            <div class="feature-tags">
+                                <span>LangGraph Workflow</span>
+                                <span>SQLite Checkpointing</span>
+                            </div>
+                        </article>
+
+                        <article class="feature-card">
+                            <div class="feature-icon-box">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            </div>
+                            <h3>Web-Assisted Information</h3>
+                            <p>
+                                Optional Tavily web search supplements historical encyclopedia excerpts when configured. External results are informational only and are not verified by a medical professional.
+                            </p>
+                            <div class="feature-tags">
+                                <span>Optional Tavily Search</span>
+                                <span>Transparent URLs</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ARCHITECTURE & STACK -->
+            <section class="arch-section" id="architecture">
+                <div class="container">
+                    <div class="section-header centered">
+                        <span class="section-kicker">SYSTEM ARCHITECTURE</span>
+                        <h2>Zero-cost, local-first AI stack</h2>
+                        <p>
+                            Every AI component runs locally on Python, FastAPI, LangGraph, and Ollama without paid APIs.
+                        </p>
+                    </div>
+
+                    <div class="arch-grid">
+                        <div class="arch-item">
+                            <strong>Backend &amp; Orchestration</strong>
+                            <p>FastAPI + Uvicorn serving REST endpoints (`/api/health`, `/api/chat`) and LangGraph `StateGraph` (`retrieve` → `route` → `web_search` → `answer`).</p>
+                        </div>
+                        <div class="arch-item">
+                            <strong>Local Models (Ollama)</strong>
+                            <p>`llama3.2:1b` for text generation and `moondream` for sequential image inspection (`keep_alive=0` unload between stages).</p>
+                        </div>
+                        <div class="arch-item">
+                            <strong>Knowledge &amp; Memory</strong>
+                            <p>`all-MiniLM-L6-v2` + ChromaDB vector store (`data/chroma_db`) and SQLite `SqliteSaver` workflow checkpointing.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION D: HOW IT WORKS -->
+            <section class="steps-section" id="how-it-works">
+                <div class="container">
+                    <div class="section-header centered">
+                        <span class="section-kicker">HOW IT WORKS</span>
+                        <h2>From question to grounded explanation in four steps</h2>
+                    </div>
+
+                    <div class="steps-grid">
+                        <div class="step-card">
+                            <div class="step-num">01</div>
+                            <h3>Ask your health question</h3>
+                            <p>Type a question, dictate with your microphone, or attach an image from your device or camera.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-num">02</div>
+                            <h3>Retrieve relevant medical knowledge</h3>
+                            <p>Semantic search queries ChromaDB to surface the most relevant encyclopedia passages and optional web context.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-num">03</div>
+                            <h3>Generate a contextual AI response</h3>
+                            <p>LangGraph combines your conversation context, visual observations, and retrieved passages using local Ollama inference.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-num">04</div>
+                            <h3>Explore the answer and its sources</h3>
+                            <p>Review clear bullet points, inspect cited PDF pages or links, or listen aloud with text-to-speech controls.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RUN LOCALLY SECTION -->
+            <section class="local-setup-section" id="run-locally">
+                <div class="container">
+                    <div class="local-setup-card">
+                        <div class="local-setup-header">
+                            <span class="section-kicker">LOCAL EXECUTION GUIDE</span>
+                            <h2>Run the Live AI Assistant on Your Computer</h2>
+                            <p>
+                                Live AI inference is currently available through the locally hosted application. This public website is a project showcase and does not provide remote AI inference.
+                            </p>
+                        </div>
+
+                        <div class="local-steps-grid">
+                            <div class="local-step">
+                                <strong>1. Clone &amp; Install Dependencies</strong>
+                                <pre><code>git clone https://github.com/aishakhan1814/Medical-Agenti-AI-Chatbot.git
+cd Medical-Agenti-AI-Chatbot
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt</code></pre>
+                            </div>
+
+                            <div class="local-step">
+                                <strong>2. Pull Local Ollama Models</strong>
+                                <pre><code>ollama pull llama3.2:1b
+ollama pull moondream</code></pre>
+                                <strong style="margin-top: 14px;">3. Ingest Knowledge Base &amp; Launch</strong>
+                                <pre><code>Copy-Item .env.example .env
+python ingest.py --pdf data/Medical_book.pdf
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="local-setup-footer">
+                            <span>Open <code>http://127.0.0.1:8000/</code> for the landing page and <code>http://127.0.0.1:8000/chat</code> for the live assistant.</span>
+                            <a href="https://github.com/aishakhan1814/Medical-Agenti-AI-Chatbot" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                Open GitHub Repository
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION E: RESPONSIBLE AI -->
+            <section class="safety-section" id="safety">
+                <div class="container">
+                    <div class="safety-card">
+                        <div class="safety-copy">
+                            <span class="section-kicker light">RESPONSIBLE AI &amp; CLINICAL BOUNDARIES</span>
+                            <h2>Designed for health education, never as a substitute for care</h2>
+                            <p>
+                                MediCare AI helps you prepare better questions and understand general health concepts. It operates with strict safety boundaries to protect your wellbeing.
+                            </p>
+                        </div>
+                        <div class="safety-points">
+                            <div class="safety-item">
+                                <span class="safety-check">✓</span>
+                                <div>
+                                    <strong>Educational &amp; Informational Only</strong>
+                                    <p>Intended solely to explain medical concepts, symptoms, and general wellness topics.</p>
+                                </div>
+                            </div>
+                            <div class="safety-item">
+                                <span class="safety-check">✓</span>
+                                <div>
+                                    <strong>No Diagnoses or Prescriptions</strong>
+                                    <p>Does not provide definitive medical diagnoses, medication prescriptions, or dosages.</p>
+                                </div>
+                            </div>
+                            <div class="safety-item">
+                                <span class="safety-check">✓</span>
+                                <div>
+                                    <strong>Seek Qualified Care &amp; Emergencies</strong>
+                                    <p>Always consult a licensed healthcare professional for personal decisions, and contact emergency services for urgent symptoms.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION F: FINAL CTA -->
+            <section class="cta-section">
+                <div class="container">
+                    <div class="cta-banner">
+                        <h2>Better Understanding Starts With a Question.</h2>
+                        <p>Explore the source code on GitHub and run MediCare AI locally with Ollama and ChromaDB.</p>
+                        <a href="https://github.com/aishakhan1814/Medical-Agenti-AI-Chatbot" target="_blank" rel="noopener noreferrer" class="btn btn-white btn-lg">
+                            View Repository &amp; Setup
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- SECTION G: FOOTER -->
+        <footer class="site-footer">
+            <div class="container footer-grid">
+                <div class="footer-brand-col">
+                    <div class="site-brand">
+                        <span class="brand-mark" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                        </span>
+                        <span class="brand-name">MediCare <span>AI</span></span>
+                    </div>
+                    <p class="footer-desc">
+                        A local-first healthcare knowledge assistant combining FastAPI, LangGraph, Ollama, ChromaDB, and multimodal browser tools.
+                    </p>
+                </div>
+
+                <div class="footer-links-col">
+                    <h4>Navigation</h4>
+                    <a href="#showcase">Product Showcase</a>
+                    <a href="#features">Features</a>
+                    <a href="#architecture">Architecture</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#run-locally">Run Locally</a>
+                    <a href="#safety">Responsible AI</a>
+                </div>
+
+                <div class="footer-disclaimer-col">
+                    <h4>Responsible AI Disclaimer</h4>
+                    <p>
+                        MediCare AI provides general educational information and is not a substitute for professional medical advice, diagnosis, or treatment. In an emergency, call local emergency services immediately.
+                    </p>
+                </div>
+            </div>
+
+            <div class="container footer-bottom">
+                <span>&copy; 2026 MediCare AI. All rights reserved.</span>
+                <span>Static Project Showcase · Local AI Backend</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="./app.js?v=1"></script>
+</body>
+</html>
