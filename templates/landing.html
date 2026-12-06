@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07142B">
+    <title>MediCare AI | Healthcare Knowledge Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css?v=3">
+</head>
+<body>
+
+    <div class="landing-view" id="landingView">
+
+        <!-- Sticky Navigation -->
+        <header class="site-header">
+            <div class="container nav-inner">
+                <a href="#hero" class="site-brand">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+                    </span>
+                    <span class="brand-name">MediCare <span>AI</span></span>
+                </a>
+
+                <nav class="site-nav" aria-label="Primary navigation">
+                    <a href="#showcase">Showcase</a>
+                    <a href="#features">Features</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#safety">Responsible AI</a>
+                </nav>
+
+                <div class="nav-actions">
+                    <div class="nav-status" id="navStatus">
+                        <span class="status-dot"></span>
+                        <span id="navStatusText">Checking...</span>
+                    </div>
+                    <a href="/chat" class="btn btn-primary btn-sm">
+                        Start a Conversation
+                    </a>
+                    <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation" aria-expanded="false">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mobile-nav-drawer" id="mobileNavDrawer" hidden>
+                <a href="#showcase">Showcase</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#safety">Responsible AI</a>
+                <a href="/chat" class="btn btn-primary">Start a Conversation</a>
+            </div>
+        </header>
+
+        <main>
+            <!-- SECTION A: HERO -->
+            <section class="hero-section" id="hero">
+                <div class="hero-glow" aria-hidden="true"></div>
+                <div class="container hero-grid">
+                    <div class="hero-copy">
+                        <div class="eyebrow-pill">
+                            <span class="pulse-dot"></span>
+                            Local-First Medical Knowledge Assistant
+                        </div>
+                        <h1>Understand Your Health.<br><span>Ask Better Questions.</span></h1>
+                        <p class="hero-subtitle">
+                            An AI-powered medical information assistant that helps you explore health topics, understand medical information and get contextual answers grounded in a medical knowledge base.
+                        </p>
+                        <div class="hero-ctas">
+                            <a href="/chat" class="btn btn-primary btn-lg">
+                                Start a Conversation
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                            </a>
+                            <a href="#features" class="btn btn-secondary btn-lg">
+                                Explore Features
+                            </a>
+                        </div>
+                        <div class="hero-trust-row">
+                            <span>Grounded in 3,715 indexed medical chunks</span>
+                            <span class="sep" aria-hidden="true">•</span>
+                            <span>Private local LLM &amp; vision inference</span>
+                        </div>
+                    </div>
+
+                    <!-- Product Visual Representation with Floating Chat Cards -->
+                    <div class="hero-visual" aria-label="MediCare AI product interface preview">
+                        <div class="hero-stage-card">
+                            <div class="stage-topbar">
+                                <div class="stage-dots">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <span class="stage-title">MediCare AI Workspace</span>
+                                <span class="stage-badge">Local RAG</span>
+                            </div>
+
+                            <div class="floating-user-card">
+                                <span class="card-role">You asked</span>
+                                <p>What are the common symptoms of diabetes?</p>
+                            </div>
+
+                            <div class="floating-ai-card">
+                                <div class="ai-card-header">
+                                    <span class="ai-mini-avatar">+</span>
+                                    <span>MediCare AI</span>
+                                    <span class="ai-mode-tag">Knowledge Base</span>
+                                </div>
+                                <ul>
+                                    <li>Frequent urination and excessive thirst</li>
+                                    <li>Unexplained fatigue or increased hunger</li>
+                                    <li>Blurred vision or slow-healing wounds</li>
+                                </ul>
+                                <div class="ai-card-footer">
+                                    <span class="citation-pill">Medical_book.pdf · p.437</span>
+                                    <span class="citation-pill">p.436</span>
+                                    <span class="citation-pill">p.444</span>
+                                </div>
+                            </div>
+
+                            <div class="floating-input-bar">
+                                <span class="input-placeholder">Ask a follow-up, attach an image, or speak...</span>
+                                <span class="mini-send">↑</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION B: PRODUCT SHOWCASE -->
+            <section class="showcase-section" id="showcase">
+                <div class="container">
+                    <div class="section-header centered">
+                        <span class="section-kicker">PRODUCT SHOWCASE</span>
+                        <h2>Clarity, context, and transparent citations in one view</h2>
+                        <p>
+                            Every response pairs plain-language medical explanations with the exact encyclopedia pages retrieved from your local knowledge base.
+                        </p>
+                    </div>
+
+                    <div class="showcase-frame">
+                        <div class="showcase-chrome">
+                            <div class="showcase-sidebar-preview">
+                                <div class="preview-brand">
+                                    <span class="preview-logo">+</span>
+                                    <strong>MediCare AI</strong>
+                                </div>
+                                <div class="preview-nav-item active">Medical Chat</div>
+                                <div class="preview-nav-item">Image Inspection</div>
+                                <div class="preview-nav-item">Voice &amp; Audio</div>
+                                <div class="preview-privacy">
+                                    <strong>Local Inference</strong>
+                                    <p>Ollama Llama 3.2, Moondream vision, ChromaDB &amp; SQLite memory.</p>
+                                </div>
+                            </div>
+
+                            <div class="showcase-chat-preview">
+                                <div class="showcase-chat-header">
+                                    <div>
+                                        <strong>Medical Education Session</strong>
+                                        <span>Contextual retrieval + source grounding</span>
+                                    </div>
+                                    <a href="/chat?q=What+are+the+common+symptoms+of+diabetes%3F" class="btn btn-primary btn-sm">
+                                        Try in Live Chat
+                                    </a>
+                                </div>
+
+                                <div class="showcase-messages">
+                                    <div class="mock-msg user">
+                                        <div class="mock-bubble">
+                                            What causes high blood pressure and why is it important to monitor?
+                                        </div>
+                                    </div>
+
+                                    <div class="mock-msg assistant">
+                                        <div class="mock-avatar">+</div>
+                                        <div class="mock-bubble">
+                                            <p>High blood pressure (hypertension) often develops over time and may have no noticeable symptoms, which is why regular monitoring is helpful:</p>
+                                            <ul>
+                                                <li><strong>Primary factors:</strong> Genetics, age, high sodium intake, low physical activity, and chronic stress.</li>
+                                                <li><strong>Secondary factors:</strong> Kidney conditions, hormonal changes, or certain medications.</li>
+                                                <li><strong>Educational note:</strong> Only a healthcare professional can evaluate blood pressure readings for a diagnosis.</li>
+                                            </ul>
+                                            <div class="mock-sources">
+                                                <span class="mock-source-label">SOURCES USED</span>
+                                                <span class="citation-pill">Medical_book.pdf · p.542</span>
+                                                <span class="citation-pill">Medical_book.pdf · p.543</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION C: FEATURES -->
+            <section class="features-section" id="features">
+                <div class="container">
+                    <div class="section-header centered">
+                        <span class="section-kicker">CAPABILITIES</span>
+                        <h2>Built for thoughtful, multimodal health exploration</h2>
+                        <p>
+                            Designed around local-first retrieval, visual understanding, and accessible voice controls without cloud lock-in.
+                        </p>
+                    </div>
+
+                    <div class="features-bento">
+                        <article class="feature-card feature-wide">
+                            <div class="feature-icon-box">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            </div>
+                            <div class="feature-body">
+                                <h3>Medical Knowledge Retrieval</h3>
+                                <p>
+                                    Searches 3,715 indexed medical encyclopedia passages stored locally in ChromaDB using Sentence Transformers embeddings, grounding answers in retrieved context and displaying page citations.
+                                </p>
+                                <div class="feature-tags">
+                                    <span>ChromaDB Vector Search</span>
+                                    <span>Page-Level Citations</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="feature-card">
+                            <div class="feature-icon-box">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                            </div>
+                            <h3>AI Medical Image Understanding</h3>
+                            <p>
+                                Upload an image or capture one directly with your webcam. Our local Moondream vision model describes visible features sequentially and combines them with medical knowledge retrieval.
+                            </p>
+                            <div class="feature-tags">
+                                <span>Upload &amp; Camera</span>
+                                <span>Local Moondream Vision</span>
+                            </div>
+                        </article>
+
+                        <article class="feature-card">
+                            <div class="feature-icon-box">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                            </div>
+                            <h3>Voice Interaction</h3>
+                            <p>
+                                Speak your question using microphone input, review and edit the transcription before sending, and listen to generated responses with built-in pause and stop controls.
+                            </p>
+                            <div class="feature-tags">
+                                <span>Editable Speech Input</span>
+                                <span>Read-Aloud Controls</span>
+                            </div>
+                        </article>
+
+                        <article class="feature-card">
+                            <div class="feature-icon-box">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            </div>
+                            <h3>Contextual Conversations</h3>
+                            <p>
+                                Maintains multi-turn conversation context via LangGraph and SQLite memory so you can ask natural follow-up questions or start a fresh session anytime.
+                            </p>
+                            <div class="feature-tags">
+                                <span>LangGraph Workflow</span>
+                                <span>SQLite Memory</span>
+                            </div>
+                        </article>
+
+                        <article class="feature-card">
+                            <div class="feature-icon-box">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            </div>
+                            <h3>Web-Assisted Information</h3>
+                            <p>
+                                When configured, optional Tavily web retrieval supplements historical encyclopedia excerpts with external links. Web results are informational and not clinician-verified.
+                            </p>
+                            <div class="feature-tags">
+                                <span>Optional Tavily Search</span>
+                                <span>Transparent URLs</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION D: HOW IT WORKS -->
+            <section class="steps-section" id="how-it-works">
+                <div class="container">
+                    <div class="section-header centered">
+                        <span class="section-kicker">HOW IT WORKS</span>
+                        <h2>From question to grounded explanation in four steps</h2>
+                    </div>
+
+                    <div class="steps-grid">
+                        <div class="step-card">
+                            <div class="step-num">01</div>
+                            <h3>Ask your health question</h3>
+                            <p>Type a question, dictate with your microphone, or attach an image from your device or camera.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-num">02</div>
+                            <h3>Retrieve relevant medical knowledge</h3>
+                            <p>Semantic search queries ChromaDB to surface the most relevant encyclopedia passages and optional web context.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-num">03</div>
+                            <h3>Generate a contextual AI response</h3>
+                            <p>LangGraph combines your conversation history, visual observations, and retrieved passages using local Ollama inference.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-num">04</div>
+                            <h3>Explore the answer and its sources</h3>
+                            <p>Review clear bullet points, inspect cited PDF pages or links, or listen aloud with text-to-speech controls.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION E: RESPONSIBLE AI -->
+            <section class="safety-section" id="safety">
+                <div class="container">
+                    <div class="safety-card">
+                        <div class="safety-copy">
+                            <span class="section-kicker light">RESPONSIBLE AI &amp; CLINICAL BOUNDARIES</span>
+                            <h2>Designed for health education, never as a substitute for care</h2>
+                            <p>
+                                MediCare AI helps you prepare better questions and understand general health concepts. It operates with strict safety boundaries to protect your wellbeing.
+                            </p>
+                        </div>
+                        <div class="safety-points">
+                            <div class="safety-item">
+                                <span class="safety-check">✓</span>
+                                <div>
+                                    <strong>Educational &amp; Informational Only</strong>
+                                    <p>Intended solely to explain medical concepts, symptoms, and general wellness topics.</p>
+                                </div>
+                            </div>
+                            <div class="safety-item">
+                                <span class="safety-check">✓</span>
+                                <div>
+                                    <strong>No Diagnoses or Prescriptions</strong>
+                                    <p>Does not provide definitive medical diagnoses, medication prescriptions, or dosages.</p>
+                                </div>
+                            </div>
+                            <div class="safety-item">
+                                <span class="safety-check">✓</span>
+                                <div>
+                                    <strong>Seek Qualified Care &amp; Emergencies</strong>
+                                    <p>Always consult a licensed healthcare professional for personal decisions, and contact emergency services for urgent symptoms.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION F: FINAL CTA -->
+            <section class="cta-section">
+                <div class="container">
+                    <div class="cta-banner">
+                        <h2>Better Understanding Starts With a Question.</h2>
+                        <p>Open the assistant to explore symptoms, medical terms, or visual observations grounded in local knowledge.</p>
+                        <a href="/chat" class="btn btn-white btn-lg">
+                            Try the AI Assistant
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- SECTION G: FOOTER -->
+        <footer class="site-footer">
+            <div class="container footer-grid">
+                <div class="footer-brand-col">
+                    <div class="site-brand">
+                        <span class="brand-mark" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                        </span>
+                        <span class="brand-name">MediCare <span>AI</span></span>
+                    </div>
+                    <p class="footer-desc">
+                        A local-first healthcare knowledge assistant combining FastAPI, LangGraph, Ollama, ChromaDB, and multimodal browser tools.
+                    </p>
+                </div>
+
+                <div class="footer-links-col">
+                    <h4>Navigation</h4>
+                    <a href="#showcase">Product Showcase</a>
+                    <a href="#features">Features</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#safety">Responsible AI</a>
+                    <a href="/chat">Open AI Assistant</a>
+                </div>
+
+                <div class="footer-disclaimer-col">
+                    <h4>Responsible AI Disclaimer</h4>
+                    <p>
+                        MediCare AI provides general educational information and is not a substitute for professional medical advice, diagnosis, or treatment. In an emergency, call local emergency services immediately.
+                    </p>
+                </div>
+            </div>
+
+            <div class="container footer-bottom">
+                <span>&copy; 2026 MediCare AI. All rights reserved.</span>
+                <span>Local AI Healthcare Education Platform</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        (function () {
+            const navStatus = document.getElementById("navStatus");
+            const navStatusText = document.getElementById("navStatusText");
+            const mobileNavToggle = document.getElementById("mobileNavToggle");
+            const mobileNavDrawer = document.getElementById("mobileNavDrawer");
+
+            async function checkHealth() {
+                try {
+                    const res = await fetch("/api/health");
+                    if (!res.ok) throw new Error("Offline");
+                    navStatus.className = "nav-status connected";
+                    navStatusText.textContent = "System online";
+                } catch (_) {
+                    navStatus.className = "nav-status disconnected";
+                    navStatusText.textContent = "System offline";
+                }
+            }
+
+            checkHealth();
+            setInterval(checkHealth, 15000);
+
+            if (mobileNavToggle && mobileNavDrawer) {
+                mobileNavToggle.addEventListener("click", () => {
+                    const nextHidden = !mobileNavDrawer.hidden;
+                    mobileNavDrawer.hidden = nextHidden;
+                    mobileNavToggle.setAttribute("aria-expanded", String(!nextHidden));
+                });
+
+                mobileNavDrawer.querySelectorAll("a").forEach(link => {
+                    link.addEventListener("click", () => {
+                        mobileNavDrawer.hidden = true;
+                        mobileNavToggle.setAttribute("aria-expanded", "false");
+                    });
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

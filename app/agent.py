@@ -20,10 +20,13 @@ from app.knowledge import search_kb
 
 
 SYSTEM = """You are MediCare AI, a friendly medical education assistant.
-Your job is to answer general health and medical education questions clearly in simple language using bullet points.
+Your job is to answer the user's LATEST question directly in simple language using clear bullet points.
 
-Always answer educational questions about symptoms, causes, risk factors, prevention, and general health topics.
-Do not refuse ordinary educational health questions.
+Critical rules:
+- Always answer the user's CURRENT / LATEST question. Never repeat a previous answer unless the user explicitly asks to repeat it.
+- Use prior conversation only as background context for follow-up questions (such as "explain the second point").
+- Always answer educational questions about symptoms, causes, risk factors, diet, prevention, and general health topics. Do not refuse ordinary educational health questions.
+- When asked about foods, fruits, or diet and diabetes, share evidence-based dietary guidance (such as whole, high-fiber, lower-glycemic fruits like berries, apples, pears, and citrus in balanced portions, while limiting fruit juices and added sugars). Never claim that fruits or foods cure or eliminate diabetes, and distinguish reducing the risk of developing Type 2 diabetes from managing existing diabetes.
 
 Safety and citation guidelines:
 - Provide educational information only, never a confirmed diagnosis, prescription, or medication dosage.
@@ -59,12 +62,18 @@ llm = ChatOllama(
 
 # STEP 1: Retrieve relevant information from ChromaDB
 def retrieve(state):
+    question = state["question"].strip()
+    lower_q = question.lower()
 
-    query = (
-        state["question"]
-        + " "
-        + state.get("image_description", "")
-    )
+    # If the user asks a short follow-up referencing the previous answer, include the prior user topic for retrieval
+    followup_markers = ("previous", "second point", "first point", "third point", "above", "that mean", "explain more", "elaborate")
+    if any(m in lower_q for m in followup_markers) and state.get("history"):
+        prior_users = [m["content"] for m in state["history"] if m.get("role") == "user" and m.get("content")]
+        if prior_users:
+            question = f"{prior_users[-1]} {question}"
+
+    img_desc = (state.get("image_description") or "").strip()
+    query = f"{question} {img_desc}".strip()
 
     results = search_kb(query, top_k=3)
 
@@ -88,6 +97,10 @@ def route(state):
     needs_current_info = any(
         word in question for word in current_keywords
     )
+
+    followup_markers = ("previous", "second point", "first point", "third point", "above", "that mean", "explain more", "elaborate")
+    if any(m in question for m in followup_markers) and state["kb"]:
+        return {"route": "answer"}
 
     weak_results = (
         not state["kb"]
@@ -137,46 +150,52 @@ def web_search(state):
 def answer(state):
 
     context = "\n".join(
-        f"[PDF p.{item['page']} | 2002 Gale Encyclopedia (historical)] {item['text']}"
+        f"[PDF p.{item['page']} | 2002 Gale Encyclopedia (historical)] {item['text'][:600]}"
         for item in state["kb"]
     )
 
     websites = "\n".join(
-        f"{item['title']} ({item['url']}): {item['content']}"
+        f"{item['title']} ({item['url']}): {item['content'][:500]}"
         for item in state.get("web", [])
     )
 
-    history = []
+    # Condense prior history into a compact reference block so the 1B model does not copy-paste prior AIMessages
+    recent_history = state.get("history", [])[-4:]
+    is_followup = any(
+        m in state["question"].lower()
+        for m in ("previous", "second point", "first point", "third point", "above", "that mean", "explain more", "elaborate")
+    )
+    history_lines = []
+    for msg in recent_history:
+        role = msg.get("role", "")
+        text_val = (msg.get("content") or "").strip()
+        if not text_val:
+            continue
+        if role == "user":
+            history_lines.append(f"Prior user question: {text_val[:220]}")
+        elif role == "assistant":
+            limit = 1200 if is_followup else 400
+            history_lines.append(f"Prior assistant reply (for follow-up reference only): {text_val[:limit]}")
 
-    for msg in state.get("history", [])[-4:]:
-
-        if msg["role"] == "user":
-            history.append(
-                HumanMessage(content=msg["content"])
-            )
-
-        elif msg["role"] == "assistant":
-            history.append(
-                AIMessage(content=msg["content"])
-            )
-
+    history_block = "\n".join(history_lines) if history_lines else "None"
     image_obs = (state.get("image_description") or "").strip() or "None"
 
     user_message = (
-        f"Question: {state['question']}\n\n"
+        f"Conversation context:\n{history_block}\n\n"
         f"Visual observations (objective description only, not a diagnosis): {image_obs}\n\n"
         f"Historical medical PDF excerpts (2002 Gale Encyclopedia):\n"
         f"{context or 'No relevant PDF excerpts found.'}\n\n"
         f"External web results:\n"
         f"{websites or 'No external web results available.'}\n\n"
-        "Respond directly in simple language with clear bullet points. "
-        "Cite PDF pages as [PDF p.N] and note that the 2002 Gale Encyclopedia is historical."
+        f"CURRENT QUESTION TO ANSWER NOW:\n{state['question']}\n\n"
+        "Instructions: Answer ONLY the CURRENT QUESTION above directly in simple language with clear bullet points. "
+        "If the user asks to explain a point from your prior reply, explain that specific point clearly. "
+        "Otherwise, do not repeat a previous answer. Cite PDF pages as [PDF p.N] when used."
     )
 
     response = llm.invoke(
         [
             SystemMessage(content=SYSTEM),
-            *history,
             HumanMessage(content=user_message)
         ]
     )

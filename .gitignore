@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local SQLite conversation memory & backups
+medical_memory.db
+medical_memory.db-shm
+medical_memory.db-wal
+*.db-shm
+*.db-wal
+backups/
+scratch/

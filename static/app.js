@@ -1,4 +1,13 @@
 
+const landingView = document.getElementById("landingView");
+const chatWorkspace = document.getElementById("chatWorkspace");
+const navStatus = document.getElementById("navStatus");
+const navStatusText = document.getElementById("navStatusText");
+const mobileNavToggle = document.getElementById("mobileNavToggle");
+const mobileNavDrawer = document.getElementById("mobileNavDrawer");
+const backToHomeBtn = document.getElementById("backToHomeBtn");
+const topbarHomeBtn = document.getElementById("topbarHomeBtn");
+
 const messageInput = document.getElementById("messageInput");
 const sendBtn = document.getElementById("sendBtn");
 const messagesContainer = document.getElementById("messagesContainer");
@@ -86,11 +95,78 @@ async function checkConnection() {
 
         connectionStatus.className = "connection-status connected";
         statusText.textContent = "System online";
+        if (navStatus && navStatusText) {
+            navStatus.className = "nav-status connected";
+            navStatusText.textContent = "System online";
+        }
 
     } catch (error) {
         connectionStatus.className = "connection-status disconnected";
         statusText.textContent = "System offline";
+        if (navStatus && navStatusText) {
+            navStatus.className = "nav-status disconnected";
+            navStatusText.textContent = "System offline";
+        }
     }
+}
+
+function openChatWorkspace(prefillQuestion = "") {
+    if (landingView) {
+        landingView.hidden = true;
+    }
+    if (chatWorkspace) {
+        chatWorkspace.hidden = false;
+    }
+    if (mobileNavDrawer) {
+        mobileNavDrawer.hidden = true;
+        mobileNavToggle?.setAttribute("aria-expanded", "false");
+    }
+    if (prefillQuestion) {
+        sendMessage(prefillQuestion);
+        return;
+    }
+    messageInput.focus();
+}
+
+function openLandingView() {
+    stopAllSpeech();
+    if (chatWorkspace) {
+        chatWorkspace.hidden = true;
+    }
+    if (landingView) {
+        landingView.hidden = false;
+    }
+    sidebar.classList.remove("open");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll("[data-open-chat]").forEach(btn => {
+    btn.addEventListener("click", () => {
+        const prefill = btn.dataset.prefill || "";
+        openChatWorkspace(prefill);
+    });
+});
+
+if (backToHomeBtn) {
+    backToHomeBtn.addEventListener("click", openLandingView);
+}
+if (topbarHomeBtn) {
+    topbarHomeBtn.addEventListener("click", openLandingView);
+}
+
+if (mobileNavToggle && mobileNavDrawer) {
+    mobileNavToggle.addEventListener("click", () => {
+        const nextHidden = !mobileNavDrawer.hidden;
+        mobileNavDrawer.hidden = nextHidden;
+        mobileNavToggle.setAttribute("aria-expanded", String(!nextHidden));
+    });
+
+    mobileNavDrawer.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            mobileNavDrawer.hidden = true;
+            mobileNavToggle.setAttribute("aria-expanded", "false");
+        });
+    });
 }
 
 // Create a chat message
@@ -159,11 +235,14 @@ function addMessage(role, text, sources = [], imageUrl = null) {
                     link.rel = "noopener noreferrer";
                     link.textContent = source.title || source.url;
                     item.appendChild(link);
+                } else if (source.page) {
+                    const name = source.source || "Medical_book.pdf";
+                    item.textContent = `${name} · p.${source.page}`;
                 } else {
                     item.textContent =
                         source.title ||
                         source.source ||
-                        (source.page ? `PDF page ${source.page}` : "Reference");
+                        "Reference";
                 }
 
                 sourceList.appendChild(item);
@@ -765,4 +844,9 @@ document.addEventListener("click", event => {
 checkConnection();
 setInterval(checkConnection, 15000);
 
-messageInput.focus();
+const initialQuery = new URLSearchParams(window.location.search).get("q");
+if (initialQuery && initialQuery.trim()) {
+    sendMessage(initialQuery.trim());
+} else {
+    messageInput.focus();
+}

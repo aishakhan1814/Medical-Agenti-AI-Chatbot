@@ -1,24 +1,27 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f7f9fc">
-    <title>MediCare AI | Medical Assistant</title>
-    <link rel="stylesheet" href="/static/style.css">
+    <meta name="theme-color" content="#07142B">
+    <title>MediCare AI | Healthcare Knowledge Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css?v=3">
 </head>
 <body>
 
-    <div class="app-shell">
+    <!-- INTEGRATED LIVE CHATBOT WORKSPACE -->
+    <div class="app-shell" id="chatWorkspace">
 
         <!-- Sidebar -->
         <aside class="sidebar" id="sidebar">
             <div class="brand">
-                <div class="brand-icon">✚</div>
+                <div class="brand-icon">+</div>
                 <div>
                     <h2>MediCare<span> AI</span></h2>
-                    <p>Intelligent Health Assistant</p>
+                    <p>Healthcare Knowledge Assistant</p>
                 </div>
             </div>
 
@@ -27,21 +30,21 @@
             </button>
 
             <div class="sidebar-section">
-                <p class="sidebar-label">YOUR ASSISTANT</p>
+                <p class="sidebar-label">WORKSPACE</p>
                 <div class="sidebar-item active">
-                    <span>✧</span> Medical Chat
+                    <span>●</span> Medical Chat
                 </div>
-                <div class="sidebar-item">
-                    <span>⌕</span> Knowledge Assistant
-                </div>
+                <a href="/" class="sidebar-item sidebar-link-btn" id="backToHomeBtn">
+                    <span>←</span> Product Overview
+                </a>
             </div>
 
             <div class="sidebar-bottom">
                 <div class="privacy-card">
-                    <div class="privacy-icon">♧</div>
+                    <div class="privacy-icon">🛡</div>
                     <div>
-                        <strong>Privacy first</strong>
-                        <p>Your conversations are handled by your local AI setup.</p>
+                        <strong>Local-first privacy</strong>
+                        <p>Conversations run on your local FastAPI, Ollama, ChromaDB &amp; SQLite setup.</p>
                     </div>
                 </div>
 
@@ -49,7 +52,7 @@
                     <div class="avatar">M</div>
                     <div>
                         <strong>Medical Assistant</strong>
-                        <p>Local AI-powered</p>
+                        <p>Llama 3.2 + Moondream</p>
                     </div>
                     <span class="online-dot"></span>
                 </div>
@@ -64,17 +67,18 @@
                     <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
                     <div>
                         <h3>Medical Chat</h3>
-                        <p>Ask questions. Understand health better.</p>
+                        <p>Ask questions. Explore grounded health explanations.</p>
                     </div>
                 </div>
 
                 <div class="topbar-right">
+                    <a href="/" class="back-home-pill" id="topbarHomeBtn">← Overview</a>
                     <div class="connection-status" id="connectionStatus">
                         <span class="status-dot"></span>
                         <span id="statusText">Checking connection...</span>
                     </div>
                     <div class="model-badge">
-                        <span>✧</span> Llama 3.2
+                        <span>●</span> Llama 3.2
                     </div>
                 </div>
             </header>
@@ -85,24 +89,22 @@
                 <div class="welcome-screen" id="welcomeScreen">
 
                     <div class="welcome-icon">
-                        <span>✚</span>
+                        <span>+</span>
                     </div>
 
-                    <div class="welcome-tag">YOUR PERSONAL HEALTH KNOWLEDGE ASSISTANT</div>
+                    <div class="welcome-tag">MEDICAL KNOWLEDGE &amp; VISUAL ASSISTANT</div>
 
                     <h1>How can I help you<br><span>understand your health?</span></h1>
 
                     <p class="welcome-description">
-                        Ask me about medical conditions, symptoms, treatments,
-                        and general health information. I'll use medical knowledge
-                        to help explain things clearly.
+                        Ask about symptoms, medical conditions, or general wellness, attach an image or photo, or use your microphone. Responses cite retrieved medical encyclopedia pages.
                     </p>
 
                     <div class="suggestion-heading">TRY ASKING</div>
 
                     <div class="suggestion-grid">
                         <button class="suggestion-card" data-question="What are the common symptoms of diabetes?">
-                            <span class="suggestion-icon purple">♡</span>
+                            <span class="suggestion-icon blue">♡</span>
                             <span>
                                 <strong>Diabetes symptoms</strong>
                                 <small>Learn about common warning signs</small>
@@ -111,7 +113,7 @@
                         </button>
 
                         <button class="suggestion-card" data-question="What causes high blood pressure?">
-                            <span class="suggestion-icon blue">⌁</span>
+                            <span class="suggestion-icon navy">⌁</span>
                             <span>
                                 <strong>High blood pressure</strong>
                                 <small>Understand causes and risk factors</small>
@@ -120,7 +122,7 @@
                         </button>
 
                         <button class="suggestion-card" data-question="What are the symptoms of anemia?">
-                            <span class="suggestion-icon orange">＋</span>
+                            <span class="suggestion-icon cyan">+</span>
                             <span>
                                 <strong>Understanding anemia</strong>
                                 <small>Explore symptoms and causes</small>
@@ -129,7 +131,7 @@
                         </button>
 
                         <button class="suggestion-card" data-question="How can I maintain a healthy immune system?">
-                            <span class="suggestion-icon green">✧</span>
+                            <span class="suggestion-icon teal">✧</span>
                             <span>
                                 <strong>Immune system</strong>
                                 <small>Explore general wellness practices</small>
@@ -174,8 +176,7 @@
                                 <button type="button" class="tool-btn" id="micBtn" title="Voice to text" aria-label="Voice input">🎤</button>
                             </div>
                             <div class="input-hint">
-                                <span>✧</span>
-                                AI-generated information. Not a substitute for medical advice.
+                                Educational information only. Not a substitute for professional medical advice.
                             </div>
                         </div>
 
@@ -214,6 +215,6 @@
         </div>
     </div>
 
-    <script src="/static/app.js"></script>
+    <script src="/static/app.js?v=3"></script>
 </body>
 </html>

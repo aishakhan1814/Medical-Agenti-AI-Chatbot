@@ -43,6 +43,7 @@ def search_kb(query, top_k=5):
     if collection.count() == 0:
         return []
 
+    print(f"[ChromaDB] search_kb query={query!r}", flush=True)
     vector = embed([query])[0]
 
     result = collection.query(

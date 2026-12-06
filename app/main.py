@@ -191,11 +191,24 @@ def auth(authorization: str | None):
 
 @app.get("/", response_class=HTMLResponse)
 def home():
+    landing_file = ROOT / "templates" / "landing.html"
+    if landing_file.exists():
+        return HTMLResponse(
+            content=landing_file.read_text(encoding="utf-8"),
+            headers={"Cache-Control": "no-store"},
+        )
+    return chat_page()
 
+
+@app.get("/chat", response_class=HTMLResponse)
+def chat_page():
     index_file = ROOT / "templates" / "index.html"
 
     if index_file.exists():
-        return index_file.read_text(encoding="utf-8")
+        return HTMLResponse(
+            content=index_file.read_text(encoding="utf-8"),
+            headers={"Cache-Control": "no-store"},
+        )
 
     return """
     <html>
