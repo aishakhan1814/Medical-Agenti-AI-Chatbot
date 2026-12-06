@@ -230,3 +230,5 @@ medical_memory.db-wal
 *.db-wal
 backups/
 scratch/
+data/chroma_db/
+data/*.pdf
